@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>卢阳 & 马京梅</title>
+    <meta name="description" content="卢阳 & 马京梅 - 我们相恋的每一天">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💕</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="fliptimer/fliptimer.css">
+    <script src="fliptimer/fliptimer.js"></script>
+</head>
+
+<body>
+    <!-- 密码保护 -->
+    <div id="passwordGate" class="password-gate">
+        <div class="password-box">
+            <div class="password-heart">💕</div>
+            <h2>卢阳 & 马京梅</h2>
+            <p>请输入密码查看我们的小站</p>
+            <input type="password" id="passwordInput" placeholder="请输入密码" class="password-input">
+            <button onclick="checkPassword()" class="password-btn">进入</button>
+            <p id="passwordError" class="password-error"></p>
+        </div>
+    </div>
+
+    <!-- 音频 -->
+    <audio id="bgMusic" preload="auto"></audio>
+
+    <!-- 加载动画 -->
+    <div id="loading-screen">
+        <canvas id="heartCanvas"></canvas>
+    </div>
+
+    <!-- 全局照片墙背景 -->
+    <div class="photo-wall" id="photoWall">
+        <div class="wall-col"></div>
+        <div class="wall-col"></div>
+        <div class="wall-col"></div>
+    </div>
+    <div class="wall-overlay"></div>
+
+    <!-- ========== 首页内容 ========== -->
+    <div class="page page-home" id="pageHome">
+        <div class="floating-decorations">
+            <span class="float-item" style="--delay:0s;--x:-120px;--y:-60px">💕</span>
+            <span class="float-item" style="--delay:.5s;--x:120px;--y:-40px">💖</span>
+            <span class="float-item" style="--delay:1s;--x:-80px;--y:40px">✨</span>
+            <span class="float-item" style="--delay:1.5s;--x:100px;--y:60px">💗</span>
+            <span class="float-item" style="--delay:2s;--x:-150px;--y:0">🌟</span>
+            <span class="float-item" style="--delay:2.5s;--x:140px;--y:-20px">💑</span>
+            <span class="float-item" style="--delay:.3s;--x:-60px;--y:-80px">💘</span>
+            <span class="float-item" style="--delay:1.8s;--x:70px;--y:80px">💝</span>
+        </div>
+        <div class="cartoon-couple">
+            <span class="cartoon-boy">👦</span>
+            <span class="cartoon-heart">❤️</span>
+            <span class="cartoon-girl">👧</span>
+        </div>
+        <div class="couple-names">卢阳 & 马京梅</div>
+        <div class="name-deco"><span>♡</span><span>♡</span><span>♡</span></div>
+        <div id="fliptimer" class="fliptimer"></div>
+        <div class="days-label">天</div>
+        <div class="feature-buttons">
+            <button class="feature-btn" onclick="openPanel('plans')">
+                <span class="btn-icon">📋</span>
+                <span>未来计划</span>
+            </button>
+            <button class="feature-btn" onclick="openPanel('diary')">
+                <span class="btn-icon">📔</span>
+                <span>恋爱日常</span>
+            </button>
+        </div>
+        <div class="love-quote">"愿得一人心，白首不相离"</div>
+    </div>
+
+    <!-- ========== 未来计划面板 ========== -->
+    <div class="panel" id="panelPlans">
+        <div class="panel-inner">
+            <div class="panel-header">
+                <button class="btn-back" onclick="closePanel('plans')">← 返回</button>
+                <h2>📋 未来计划</h2>
+                <p class="panel-sub">和TA一起规划未来</p>
+            </div>
+            <div class="panel-body">
+                <div class="add-form">
+                    <input type="text" id="planTitle" placeholder="计划标题（如：一起去旅行）" class="input">
+                    <textarea id="planDesc" placeholder="计划详情..." class="textarea" rows="2"></textarea>
+                    <div class="form-row">
+                        <input type="date" id="planDate" class="input date-input">
+                        <button class="btn-add" onclick="addPlan()">💕 添加计划</button>
+                    </div>
+                </div>
+                <div class="timeline-container" id="plansList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========== 恋爱日常面板 ========== -->
+    <div class="panel" id="panelDiary">
+        <div class="panel-inner">
+            <div class="panel-header">
+                <button class="btn-back" onclick="closePanel('diary')">← 返回</button>
+                <h2>📔 恋爱日常</h2>
+                <p class="panel-sub">记录我们的点点滴滴</p>
+            </div>
+            <div class="panel-body">
+                <div class="add-form">
+                    <input type="text" id="diaryTitle" placeholder="今天发生了什么？" class="input">
+                    <textarea id="diaryContent" placeholder="记录今天的甜蜜瞬间..." class="textarea" rows="2"></textarea>
+                    <div class="form-row">
+                        <select id="diaryMood" class="input mood-select">
+                            <option value="💕">💕 开心</option>
+                            <option value="🥰">🥰 幸福</option>
+                            <option value="😘">😘 甜蜜</option>
+                            <option value="🎉">🎉 庆祝</option>
+                            <option value="🌙">🌙 浪漫</option>
+                            <option value="☀️">☀️ 温暖</option>
+                        </select>
+                        <button class="btn-add" onclick="addDiary()">📔 记录此刻</button>
+                    </div>
+                </div>
+                <div class="timeline-container" id="diaryList"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 音乐按钮 -->
+    <button class="music-btn" id="musicBtn">🔇</button>
+
+    <script src="./urls.js"></script>
+    <script src="./app.js"></script>
+</body>
+</html>

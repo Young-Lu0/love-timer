@@ -1,0 +1,9 @@
+.DS_Store
+Thumbs.db
+
+# Original image/music files not used by the web app
+*.HEIC
+*.heic
+*.HEIF
+*.ncm
+

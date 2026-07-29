@@ -1,0 +1,214 @@
+/* ===== 基础 ===== */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;font-family:'Poppins',sans-serif}
+
+/* ===== 加载 ===== */
+#loading-screen{position:fixed;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity .8s,visibility .8s}
+#loading-screen.hidden{opacity:0;visibility:hidden}
+#heartCanvas{width:210px;height:210px}
+
+/* ===== 全局照片墙 ===== */
+.photo-wall{position:fixed;inset:0;display:flex;z-index:0;overflow:hidden}
+.wall-col{flex:1}
+.wall-col img{width:100%;display:block;margin-bottom:2px}
+.wall-overlay{position:fixed;inset:0;background:rgba(0,0,0,.2);z-index:1}
+
+/* ===== 通用页面 ===== */
+.page{position:fixed;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;padding:20px;transition:opacity .4s,transform .4s}
+.page.hidden{opacity:0;transform:scale(.96);pointer-events:none}
+
+/* ===== 浮动装饰 ===== */
+.floating-decorations{position:absolute;inset:0;pointer-events:none}
+.float-item{position:absolute;font-size:1.8rem;animation:floatA 3s ease-in-out infinite;animation-delay:var(--delay);left:calc(50% + var(--x));top:calc(50% + var(--y))}
+@keyframes floatA{0%,100%{transform:translateY(0) rotate(0);opacity:.7}50%{transform:translateY(-15px) rotate(10deg);opacity:1}}
+
+/* ===== 卡通 ===== */
+.cartoon-couple{display:flex;align-items:center;justify-content:center;gap:12px;font-size:3rem;margin-bottom:10px}
+.cartoon-boy{animation:bounce 2s ease-in-out infinite}
+.cartoon-girl{animation:bounce 2s ease-in-out infinite .5s}
+.cartoon-heart{animation:pulse 1.5s ease-in-out infinite;font-size:2rem}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+
+/* ===== 名字 ===== */
+.couple-names{font-size:4vw;font-weight:700;text-shadow:2px 2px 15px rgba(0,0,0,.5);margin-bottom:5px}
+.name-deco{display:flex;gap:8px;margin-bottom:15px;justify-content:center}
+.name-deco span{color:#ff6b9d;font-size:1rem;animation:hb 1s ease-in-out infinite}
+.name-deco span:nth-child(2){animation-delay:.3s}
+.name-deco span:nth-child(3){animation-delay:.6s}
+@keyframes hb{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.2);opacity:1}}
+
+.days-label{font-size:1.5vw;margin-top:8px;text-shadow:1px 1px 5px rgba(0,0,0,.5)}
+.love-quote{margin-top:25px;font-style:italic;font-size:1rem;opacity:.9;text-shadow:1px 1px 3px rgba(0,0,0,.5)}
+
+/* ===== 功能按钮 ===== */
+.feature-buttons{display:flex;gap:20px;margin-top:30px}
+.feature-btn{background:rgba(255,255,255,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:2px solid rgba(255,255,255,.25);border-radius:20px;padding:15px 30px;color:#fff;cursor:pointer;transition:all .3s;display:flex;align-items:center;gap:10px;font-family:inherit;font-size:1rem;font-weight:600}
+.feature-btn:hover{background:rgba(255,255,255,.22);transform:translateY(-3px);box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.btn-icon{font-size:1.5rem}
+
+/* ===== 面板 ===== */
+.panel{position:fixed;inset:0;z-index:100;opacity:0;pointer-events:none;transition:opacity .4s}
+.panel.active{opacity:1;pointer-events:auto}
+.panel-inner{position:absolute;bottom:0;left:0;right:0;max-height:85vh;background:rgba(255,255,255,.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-radius:25px 25px 0 0;transform:translateY(100%);transition:transform .5s cubic-bezier(.4,0,.2,1);overflow-y:auto;display:flex;flex-direction:column}
+.panel.active .panel-inner{transform:translateY(0)}
+
+.panel-header{padding:25px 25px 15px;border-bottom:1px solid rgba(0,0,0,.08);position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);z-index:10}
+.btn-back{background:none;border:none;color:#e91e63;font-size:1rem;font-weight:600;cursor:pointer;padding:5px 0;font-family:inherit}
+.panel-header h2{font-size:1.4rem;color:#333;margin:10px 0 5px}
+.panel-sub{color:#888;font-size:.9rem}
+
+.panel-body{padding:25px;flex:1}
+
+/* ===== 表单 ===== */
+.add-form{background:rgba(255,255,255,.9);border-radius:20px;padding:20px;margin-bottom:25px;box-shadow:0 5px 25px rgba(0,0,0,.08)}
+.input,.textarea{width:100%;padding:12px 15px;border:2px solid #f0e0e5;border-radius:12px;font-size:.95rem;font-family:inherit;transition:border-color .3s;background:#fff;margin-bottom:12px}
+.input:focus,.textarea:focus{outline:none;border-color:#e91e63}
+.textarea{resize:vertical;min-height:70px}
+.form-row{display:flex;gap:12px;align-items:center}
+.date-input{max-width:170px;margin-bottom:0}
+.mood-select{max-width:140px;margin-bottom:0;cursor:pointer}
+.btn-add{background:linear-gradient(135deg,#e91e63,#ff5252);color:#fff;border:none;padding:12px 25px;border-radius:12px;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .3s;white-space:nowrap;font-family:inherit}
+.btn-add:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(233,30,99,.3)}
+
+/* ===== 时间轴 ===== */
+.timeline-container{position:relative;padding-left:30px}
+.timeline-container::before{content:'';position:absolute;left:8px;top:0;bottom:0;width:3px;background:linear-gradient(to bottom,#e91e63,#ff5252,#e91e63);border-radius:2px}
+
+.tl-item{position:relative;margin-bottom:20px;padding-left:25px;animation:slideUp .4s ease forwards}
+@keyframes slideUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+
+.tl-item::before{content:'';position:absolute;left:-26px;top:18px;width:14px;height:14px;border-radius:50%;background:#e91e63;border:3px solid #fff;box-shadow:0 0 0 2px #e91e63}
+
+.tl-date{font-size:.8rem;color:#e91e63;font-weight:600;margin-bottom:6px}
+
+.tl-card{background:rgba(255,255,255,.95);border-radius:15px;padding:18px;box-shadow:0 4px 15px rgba(0,0,0,.08);transition:transform .3s}
+.tl-card:hover{transform:translateX(5px)}
+
+.tl-header{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.tl-mood{font-size:1.5rem}
+.tl-title{font-size:1.05rem;font-weight:600;color:#333;flex:1}
+.tl-content{color:#666;font-size:.9rem;line-height:1.6}
+.tl-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}
+
+.btn-sm{background:none;border:1px solid;padding:5px 14px;border-radius:20px;font-size:.8rem;cursor:pointer;transition:all .3s;font-family:inherit}
+.btn-del{border-color:#ffcdd2;color:#e91e63}
+.btn-del:hover{background:#fce4ec}
+.btn-done{border-color:#c8e6c9;color:#4caf50}
+.btn-done:hover{background:#e8f5e9}
+.tl-item.done .tl-title{text-decoration:line-through;color:#999}
+
+/* ===== 空状态 ===== */
+.empty{text-align:center;padding:40px 20px;color:#999}
+.empty-icon{font-size:3rem;margin-bottom:10px}
+
+/* ===== 音乐按钮 ===== */
+.music-btn{position:fixed;top:20px;right:20px;width:45px;height:45px;border-radius:50%;background:rgba(255,255,255,.9);border:none;font-size:1.3rem;cursor:pointer;z-index:1000;box-shadow:0 2px 10px rgba(0,0,0,.2);transition:all .3s;display:flex;align-items:center;justify-content:center}
+.music-btn:hover{transform:scale(1.1)}
+
+/* ===== 响应式 ===== */
+@media(max-width:768px){
+    .couple-names{font-size:6vw}
+    .days-label{font-size:3vw}
+    .cartoon-couple{font-size:2.5rem}
+    .feature-buttons{flex-direction:column;gap:12px}
+    .feature-btn{padding:12px 25px}
+    .form-row{flex-direction:column}
+    .date-input,.mood-select{max-width:100%}
+    .btn-add{width:100%}
+    .panel-inner{max-height:90vh}
+}
+@media(max-width:480px){
+    .couple-names{font-size:8vw}
+    .float-item{font-size:1.2rem}
+}
+
+/* ===== 密码保护 ===== */
+.password-gate {
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(135deg, #fff5f5, #fff0f6, #f8f0ff);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    transition: opacity 0.5s, visibility 0.5s;
+}
+
+.password-gate.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.password-box {
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px);
+    border-radius: 25px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+    max-width: 350px;
+    width: 90%;
+}
+
+.password-heart {
+    font-size: 4rem;
+    margin-bottom: 15px;
+    animation: pulse 1.5s ease-in-out infinite;
+}
+
+.password-box h2 {
+    font-size: 1.5rem;
+    color: #e91e63;
+    margin-bottom: 8px;
+}
+
+.password-box p {
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 20px;
+}
+
+.password-input {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid #f0e0e5;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-family: inherit;
+    text-align: center;
+    margin-bottom: 15px;
+    transition: border-color 0.3s;
+}
+
+.password-input:focus {
+    outline: none;
+    border-color: #e91e63;
+}
+
+.password-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #e91e63, #ff5252);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-family: inherit;
+}
+
+.password-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(233, 30, 99, 0.3);
+}
+
+.password-error {
+    color: #e91e63;
+    font-size: 0.85rem;
+    margin-top: 10px;
+    min-height: 20px;
+}
